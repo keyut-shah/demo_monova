@@ -42,7 +42,7 @@ const CollectionsScreen: React.FC<Props> = ({ navigation }) => {
             style={[styles.filterChip, activeFilter === filter.name && styles.activeFilterChip]} 
             onPress={() => setActiveFilter(filter.name)}
           >
-            <Ionicons name={filter.icon as any} size={16} color={activeFilter === filter.name ? '#fff' : '#555'} style={{ marginRight: 5 }} />
+            <Ionicons name={filter.icon as any} size={16} color={activeFilter === filter.name ? '#000' : '#555'} style={{ marginRight: 5 }} />
             <Text style={[styles.filterText, activeFilter === filter.name && styles.activeFilterText]}>{filter.name}</Text>
           </TouchableOpacity>
         ))}
@@ -65,21 +65,24 @@ const styles = StyleSheet.create({
     backgroundColor: '#F7F4F0',
     paddingHorizontal: 16,
     paddingTop: 20,
+    borderWidth:1,
+    
   },
   filterContainer: {
     flexDirection: 'row',
     marginBottom: 12,
   },
   addChip: {
-    backgroundColor: '#fff',
+   
     borderWidth: 1,
     borderColor: '#000',
     borderRadius: 20,
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    height: 36,
     marginRight: 8,
     flexDirection: 'row',
     alignItems: 'center',
+    borderStyle:'dashed',
   },
   addChipText: {
     color: '#000',
@@ -88,19 +91,19 @@ const styles = StyleSheet.create({
     backgroundColor: '#EFEDE9',
     borderRadius: 20,
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    height: 36,
     marginRight: 8,
     flexDirection: 'row',
     alignItems: 'center',
   },
   activeFilterChip: {
-    backgroundColor: '#000',
+    backgroundColor: '#f8e6de',
   },
   filterText: {
     color: '#555',
   },
   activeFilterText: {
-    color: '#fff',
+    color: '#000',
   },
   content: {
     paddingBottom: 100,
@@ -112,7 +115,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#000',
+    backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
   },

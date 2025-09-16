@@ -17,7 +17,7 @@ const BookmarkScreen = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#F7F4F0' }}>
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: '#F7F4F0' }}>
       <Text style={styles.header}>Saved</Text>
       <View style={styles.tabsContainer}>
         <View style={styles.tabs}>
@@ -28,7 +28,7 @@ const BookmarkScreen = () => {
           ))}
         </View>
       </View>
-      <View style={{ flex: 1 }}>{renderContent()}</View>
+      <View style={{ flex: 1 , borderWidth:1 }}>{renderContent()}</View>
     </SafeAreaView>
   );
 };
@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     paddingHorizontal: 16,
     paddingTop: 16,
+  
   },
   tabsContainer: {
     borderWidth: 1,
@@ -47,9 +48,13 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginHorizontal: 16,
     marginBottom: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    
   },
   tabs: {
     flexDirection: 'row',
+    justifyContent:"space-between",
   },
   tab: {
     paddingVertical: 8,
@@ -69,6 +74,7 @@ const styles = StyleSheet.create({
   },
   activeTabText: {
     color: 'black',
+    fontWeight: 'bold',
   },
 });
 
